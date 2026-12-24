@@ -1,6 +1,9 @@
 ---
 name: year-recap
 description: Builds a short, fun "year at work" recap with a few real numbers, some trivia, a playful title and an infographic drawn as stickers on a laptop lid. Use it whenever someone asks for their year recap, a Spotify Wrapped for work, year in review, "my year in numbers", "how many repos or projects did I work on this year", or a shareable end-of-year summary of their own work. It works for anyone (developers, QA, product, design, support) from whatever their team uses and has connected, such as Notion, Jira, artifacts, data or design tools, or GitHub. Not for performance reviews, reports on other people or team metrics.
+metadata:
+  author: GonanRdg
+  source: https://github.com/GonanRdg/YearRecap
 ---
 
 # Year recap
