@@ -51,4 +51,4 @@ Look it over before you share it. It shows project names.
 - **Real numbers.** Every number comes from one of your tools. What it cannot count, it leaves out.
 - **Best results** need Python 3.9 or later and Chrome, Edge, Brave or Chromium. It also works without them.
 
-The fonts are Bagel Fat One and Gabarito, under the [SIL Open Font License](skills/year-recap/assets/FONT-LICENSES.txt).
+Made by [GonanRdg](https://github.com/GonanRdg). The fonts are Bagel Fat One and Gabarito, under the [SIL Open Font License](skills/year-recap/assets/FONT-LICENSES.txt).
