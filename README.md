@@ -8,20 +8,30 @@ A fun recap of your own year at work, made by Claude and drawn as stickers on a 
 
 **Claude app** (desktop or web)
 
-1. Download [`year-recap.skill`](year-recap.skill).
-2. Go to **Customize > Skills** and upload it.
+1. Go to **Customize > Plugins** and select **Add > Add marketplace**.
+2. Enter `GonanRdg/Year-Recap` and install **year-recap**.
 3. Check that **Code execution and file creation** is on in the settings.
+
+If your company does not allow new marketplaces, download [`year-recap.skill`](year-recap.skill) and upload it in **Customize > Skills**.
 
 **Claude Code**
 
-```bash
-git clone https://github.com/GonanRdg/Year-Recap.git
-mkdir -p ~/.claude/skills && cp -R Year-Recap/year-recap ~/.claude/skills/
 ```
+/plugin install year-recap --marketplace GonanRdg/Year-Recap
+```
+
+On versions before 2.1.275, use two commands:
+
+```
+/plugin marketplace add GonanRdg/Year-Recap
+/plugin install year-recap@year-recap
+```
+
+To update later, run `/plugin marketplace update year-recap`.
 
 ## Use
 
-Ask Claude: **"make my year recap"**.
+Ask Claude: **"make my year recap"**. In Claude Code, `/year-recap:year-recap` also works.
 
 It looks at the tools you have already connected, such as Notion, Jira, a data tool or a help desk. In Claude Code it also uses GitHub, if the GitHub CLI (`gh`) is signed in.
 
@@ -39,7 +49,7 @@ Look it over before you share it. It shows project names.
 
 ## Set up for a team (optional)
 
-Edit `year-recap/config.json` before you share the folder:
+Make your own copy of this repo, edit `skills/year-recap/config.json`, and let people install from your copy:
 
 | Setting | What it does |
 |---|---|
@@ -47,10 +57,10 @@ Edit `year-recap/config.json` before you share the folder:
 | `notion_initiatives` | The Notion database of initiatives (`collection://...`), its people columns and its period column |
 | `output_dir` | Where recaps are saved |
 
-Then update the file for the Claude app:
+Then update the file for direct upload:
 
 ```bash
-zip -FSr year-recap.skill year-recap -x '*__pycache__*' '*.DS_Store'
+cd skills && zip -FSr ../year-recap.skill year-recap -x '*__pycache__*' '*.DS_Store'
 ```
 
-The fonts are Bagel Fat One and Gabarito, under the [SIL Open Font License](year-recap/assets/FONT-LICENSES.txt).
+The fonts are Bagel Fat One and Gabarito, under the [SIL Open Font License](skills/year-recap/assets/FONT-LICENSES.txt).

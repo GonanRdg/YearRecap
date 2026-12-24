@@ -1,0 +1,12 @@
+{
+  "name": "year-recap",
+  "description": "A fun recap of your own year at work.",
+  "owner": { "name": "GonanRdg", "url": "https://github.com/GonanRdg" },
+  "plugins": [
+    {
+      "name": "year-recap",
+      "source": "./",
+      "description": "A fun recap of your own year at work, drawn as stickers on a laptop lid."
+    }
+  ]
+}
