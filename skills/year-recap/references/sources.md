@@ -35,7 +35,7 @@ Do not say that something was new or a first this year. Tools rarely show the wh
 
 ## Traps in common tools
 
-- **Jira:** ask for counts, not lists, one for each month if you want the chart. For finished work, use `resolution = Done` and leave out epics. Otherwise cancelled, duplicate and parent items are counted too.
+- **Jira:** ask for counts, not lists, one for each month if you want the chart. For finished work, use `resolution = Done` and leave out epics. Otherwise cancelled, duplicate and parent items are counted too. For the fastest to close or the busiest day, ask only for `created` and `resolutiondate`, with `view: "evidence"`: the short view leaves the closing date out.
 - **Notion:** see below. Pages are only half of it: tasks and documents usually live in databases.
 - **Artifacts:** lists give the last change, not the creation date, so say "worked on".
 
@@ -63,7 +63,7 @@ If `notion_initiatives` in `config.json` has a source, one count of the rows tha
 
 ## GitHub
 
-One script makes a few quick calls and prints totals. Use the `github_org` from `config.json`, or the one that `gh org list` prints. If there are several, ask which is work.
+One script makes a few quick calls and prints totals. Use the `github_org` from `config.json`, or the one that `gh api user/orgs --jq '.[].login'` prints. If there are several, ask which is work.
 
 ```bash
 bash <skill-dir>/scripts/github.sh <org> 2026
@@ -71,6 +71,7 @@ bash <skill-dir>/scripts/github.sh <org> 2026
 
 - If `read` is lower than `merged`, only `merged` and `by_month` are complete. Mark the other numbers `at_least`, and leave out the fastest, the weekday and the lists.
 - `languages` ranks the main language of each repository by merged changes. Say "projects in seven languages".
+- If GitHub refuses the main call, the script uses the ordinary search and prints fewer totals. An error message above the totals is then normal.
 - If a line of totals is missing, GitHub did not answer. Leave those numbers out.
 - Do not use the contributions API: it can return zeros without an error.
 - With a GitHub, GitLab or Bitbucket connector instead, take the same totals from its search.

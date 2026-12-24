@@ -235,7 +235,8 @@ def snapshot(page):
         for n, exe in enumerate(browsers()):
             if not Path(exe).exists():
                 continue
-            cmd = [exe, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={tmp}/profile{n}",
+            cmd = [exe, "--headless=new", "--disable-gpu", "--no-first-run", "--disable-component-update",
+                   "--disable-background-networking", f"--user-data-dir={tmp}/profile{n}",
                    "--virtual-time-budget=15000", "--dump-dom", html.as_uri()]
             if hasattr(os, "geteuid") and os.geteuid() == 0:
                 cmd.insert(1, "--no-sandbox")

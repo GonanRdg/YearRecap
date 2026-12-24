@@ -27,7 +27,29 @@ main() {
     fastest_minutes: ($p | map(((.mergedAt | fromdate) - (.createdAt | fromdate)) / 60) | min | ceil),
     longest_title: ($p | map(.title | length) | max),
     friday_afternoon: ($p | map(.mergedAt | fromdate | strflocaltime("%u %H") | select(. >= "5 15" and . < "5 20")) | length),
-    weekday: ($p | map(.createdAt | fromdate | strflocaltime("%A")) | rank[0])} end' 2>/dev/null
+    weekday: ($p | map(.createdAt | fromdate | strflocaltime("%A")) | rank[0])} end'
+}
+
+# If GitHub refuses the main call, as some servers do, the ordinary search still gives most of its totals.
+fallback() {
+  local prs langs total read months=""
+  prs=$(gh api --paginate -X GET search/issues -F per_page=100 -f q="org:$org author:@me is:pr is:merged merged:$y-01-01..$y-12-31" \
+    --jq '.total_count as $t | .items[] | [$t, .pull_request.merged_at[5:7], (.repository_url | split("/") | last)] | @tsv') || return
+  [ -n "$prs" ] || { echo '{"merged":0}'; return; }
+  langs=$(gh api --paginate -X GET search/repositories -F per_page=100 -f q="org:$org fork:true" \
+    --jq '.items[] | select(.language) | [.name, .language] | @tsv' 2>/dev/null) || langs=""
+  total=$(echo "$prs" | head -1 | cut -f1); read=$(echo "$prs" | wc -l | tr -d ' ')
+  printf '{"merged":%d,"read":%d,"repos":%d,"top":[%s]' "$total" "$read" "$(echo "$prs" | cut -f3 | sort -u | wc -l)" "$(echo "$prs" | cut -f3 | rank 5)"
+  if [ "$read" -eq "$total" ]; then
+    for m in 01 02 03 04 05 06 07 08 09 10 11 12; do months="$months,$(echo "$prs" | cut -f2 | grep -c "^$m$")"; done
+    printf ',"by_month":[%s]' "${months#,}"
+  fi
+  [ -z "$langs" ] || printf ',"languages":[%s]' "$({ echo "$langs"; echo "$prs"; } | awk -F'\t' 'NF == 2 {l[$1]=$2} NF == 3 && $3 in l {print l[$3]}' | rank 10)"
+  echo "}"
+}
+
+rank() { # <how many>, most frequent line first
+  sort | uniq -c | sort -k1,1nr -k2 | head -n "$1" | awk '{n=$1; sub(/^ *[0-9]+ /, ""); printf "%s{\"name\":\"%s\",\"value\":%d}", (NR > 1 ? "," : ""), $0, n}'
 }
 
 quarter() {
@@ -44,6 +66,6 @@ gh search prs --reviewed-by=@me --created="$y-01-01..$y-12-31" --owner="$org" --
   '[.[] | select(.author.type == "User")] | {reviewed: length, people_helped: ([.[].author.login] | unique | length)}' -- -author:@me 2>/dev/null | grep '^{"' &
 gh api -X GET search/commits -f q="author:@me org:$org author-date:$y-01-01..$y-12-31" -F per_page=1 --jq '{commits: .total_count}' 2>/dev/null | grep '^{"commits"' &
 
-out=$(main) || out=$(main) || out=""
+out=$(main 2>/dev/null) || out=$(main) || { wait; out=$(fallback); } || out=""
 wait
-case $out in '{"'*) echo "$out" ;; *) echo "GitHub did not answer the main call. Run this again, or leave GitHub out." >&2; exit 1 ;; esac
+case $out in '{"'*) echo "$out" ;; *) echo "GitHub did not answer. The reason is above. Run this again once, or leave GitHub out." >&2; exit 1 ;; esac
