@@ -47,20 +47,4 @@ Look it over before you share it. It shows project names.
 - **Real numbers.** Every number comes from one of your tools. What it cannot count, it leaves out.
 - **Best results** need Python 3.9 or later and Chrome, Edge, Brave or Chromium. It also works without them.
 
-## Set up for a team (optional)
-
-Make your own copy of this repo, edit `skills/year-recap/config.json`, and let people install from your copy:
-
-| Setting | What it does |
-|---|---|
-| `github_org` | The GitHub organisation to count. Only needed if people belong to several |
-| `notion_initiatives` | The Notion database of initiatives (`collection://...`), its people columns and its period column |
-| `output_dir` | Where recaps are saved |
-
-Then update the file for direct upload:
-
-```bash
-cd skills && zip -FSr ../year-recap.skill year-recap -x '*__pycache__*' '*.DS_Store'
-```
-
 The fonts are Bagel Fat One and Gabarito, under the [SIL Open Font License](skills/year-recap/assets/FONT-LICENSES.txt).
