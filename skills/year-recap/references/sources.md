@@ -29,9 +29,9 @@ Do not say that something was new or a first this year. Tools rarely show the wh
 ## Keep it true
 
 - The number is about this person and this year. If the tool cannot filter by both, leave it out.
-- If you saw only part of a list, mark the fact `at_least`. It is then shown as "29+".
+- If you saw only part of a list, mark the fact `at_least`. It is then shown as "29+". Lists cannot show that, so use a ranked list or a set of names only if you saw all of it.
 - Leave out what an automation or import made under their name.
-- Write down totals only, never titles, names or contents.
+- Write down totals only, never titles, names or contents. Curiosities too: "one pull request had 84 commits", not what it was about.
 
 ## Traps in common tools
 

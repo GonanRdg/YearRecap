@@ -14,7 +14,7 @@ Many people who use this are not technical. Do the work silently and talk about 
 Look at the tools that are already connected and take a few easy numbers from each. [references/sources.md](references/sources.md) says what to look for, how to keep it quick and which traps to avoid. No source comes first: code is one kind of work among many.
 
 - **Whatever they use:** Notion, Jira, a data tool, a CRM, a help desk, a design tool, their own artifacts. You know these tools, so use your judgement.
-- **GitHub:** only on the person's own computer, and only if `gh auth status` works. One command in the sources file gives everything.
+- **GitHub:** only on the person's own computer, and only if `gh auth status` works. One command in the sources file gives everything. Otherwise use a GitHub connector, or leave code out. Do not replace it with git history or ask for access to folders: that only shows what was downloaded.
 
 A tool that is missing, signed out or nearly empty is normal. Leave it out without mentioning it, and do not install or troubleshoot anything. Suggest `gh auth login` only if they clearly are a developer (they say so, or the folder is a git repository they work in).
 
