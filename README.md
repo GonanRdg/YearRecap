@@ -27,7 +27,7 @@ On versions before 2.1.275, use two commands:
 /plugin install year-recap@year-recap
 ```
 
-To update later, run `/plugin marketplace update year-recap`.
+To update later, run `/plugin marketplace remove year-recap` and install again.
 
 ## Use
 
