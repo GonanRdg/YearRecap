@@ -9,7 +9,7 @@ A fun recap of your own year at work, made by Claude and drawn as stickers on a 
 **Claude app** (desktop or web)
 
 1. Go to **Customize > Plugins** and select **Add > Add marketplace**.
-2. Enter `GonanRdg/Year-Recap` and install **year-recap**.
+2. Enter `GonanRdg/YearRecap` and install **year-recap**.
 3. Check that **Code execution and file creation** is on in the settings.
 
 If your company does not allow new marketplaces, download [`year-recap.skill`](year-recap.skill) and upload it in **Customize > Skills**.
@@ -17,17 +17,17 @@ If your company does not allow new marketplaces, download [`year-recap.skill`](y
 **Claude Code**
 
 ```
-/plugin install year-recap --marketplace GonanRdg/Year-Recap
+/plugin install year-recap --marketplace GonanRdg/YearRecap
 ```
 
 On versions before 2.1.275, use two commands:
 
 ```
-/plugin marketplace add GonanRdg/Year-Recap
+/plugin marketplace add GonanRdg/YearRecap
 /plugin install year-recap@year-recap
 ```
 
-To update later, run `/plugin marketplace remove year-recap` and install again.
+To update later, run `claude plugin update year-recap@year-recap` in a terminal.
 
 ## Use
 

@@ -2,7 +2,7 @@
   "name": "year-recap",
   "description": "A fun recap of your own year at work, drawn as stickers on a laptop lid. Works with whatever tools you have connected.",
   "author": { "name": "GonanRdg", "url": "https://github.com/GonanRdg" },
-  "homepage": "https://github.com/GonanRdg/Year-Recap",
-  "repository": "https://github.com/GonanRdg/Year-Recap",
+  "homepage": "https://github.com/GonanRdg/YearRecap",
+  "repository": "https://github.com/GonanRdg/YearRecap",
   "keywords": ["year in review", "recap", "infographic"]
 }
