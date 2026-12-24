@@ -73,7 +73,7 @@ bash <skill-dir>/scripts/github.sh <org> 2026
 - `languages` ranks the main language of each repository by merged changes. Say "projects in seven languages".
 - If a line of totals is missing, GitHub did not answer. Leave those numbers out.
 - Do not use the contributions API: it can return zeros without an error.
-- For GitLab or Bitbucket, take the same totals from the connector.
+- With a GitHub, GitLab or Bitbucket connector instead, take the same totals from its search.
 
 ## Leave alone
 
