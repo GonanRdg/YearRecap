@@ -27,7 +27,11 @@ On versions before 2.1.275, use two commands:
 /plugin install year-recap@year-recap
 ```
 
-To update later, run `claude plugin update year-recap@year-recap` in a terminal.
+To update later, run this in a terminal and restart Claude Code:
+
+```bash
+claude plugin marketplace update year-recap && claude plugin update year-recap@year-recap
+```
 
 ## Use
 
