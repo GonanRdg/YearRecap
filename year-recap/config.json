@@ -1,0 +1,15 @@
+{
+  "company_name": "",
+  "github_org": "",
+  "initiative_name": "initiative",
+  "initiative_jira_types": [
+    "Epic",
+    "Initiative"
+  ],
+  "notion_initiatives": {
+    "source": "",
+    "people_columns": [],
+    "period_column": ""
+  },
+  "output_dir": "~/year-recap"
+}
